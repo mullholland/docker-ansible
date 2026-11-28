@@ -54,7 +54,13 @@ RUN set -eux \
        gnupg \
        jq \
        tar \
-       openssh-client
+       openssh-client \
+       # secrets management
+       sops \
+       age \
+	# smoketest
+	&& sops --version --disable-version-check \
+	&& age --version
 
 COPY --from=builder /ansible /ansible
 COPY --from=builder /usr/bin/yq /usr/bin/yq
