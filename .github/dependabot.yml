@@ -23,6 +23,11 @@ updates:
     # Check for updates every day
     schedule:
       interval: "daily"
+    ignore:
+      # ansible-core does not support Python 3.15 yet (AttributeError on dataclasses._is_type).
+      # Remove once an ansible-core release with Python 3.15 support is available.
+      - dependency-name: "python"
+        versions: [">= 3.15"]
     commit-message:
       prefix: fix
       prefix-development: chore
